@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEW ZEALAND Feb. 2027｜紐西蘭手繪旅遊手冊</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: 手寫風繁體中文與英數字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=LXGW+WenKai+TC:wght@400;700&family=Patrick+Hand&family=Oswald:wght@500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              50: '#FDFCF9',
+              100: '#FAF8F3',
+              200: '#F3EFE4',
+              300: '#E6DFCE',
+            },
+            lake: {
+              100: '#E6F2F8',
+              200: '#C5E1F2',
+              300: '#89BCE0',
+              400: '#7BB3D9',
+              500: '#4A8DB7',
+              600: '#356E94',
+            },
+            sage: {
+              100: '#E8F2EA',
+              200: '#CCE2D1',
+              300: '#9CC4A6',
+              400: '#8BB896',
+              500: '#6B9E78',
+              600: '#4E7D5A',
+            },
+            ink: {
+              700: '#4A5559',
+              800: '#343D40',
+              900: '#232A2C',
+            }
+          },
+          fontFamily: {
+            hand: ['"LXGW WenKai TC"', '"Klee One"', 'cursive', 'sans-serif'],
+            enhand: ['"Patrick Hand"', '"Klee One"', 'cursive'],
+            covertitle: ['"Oswald"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 基礎手繪紙張質感與字體設定 */
+    body {
+      background-color: #FAF8F3;
+      color: #343D40;
+      font-family: "LXGW WenKai TC", "Klee One", sans-serif;
+      background-image:
+        radial-gradient(rgba(123, 179, 217, 0.14) 1px, transparent 0),
+        radial-gradient(rgba(107, 158, 120, 0.12) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      overflow-x: hidden;
+    }
+
+    /* 手繪不規則圓角外框 */
+    .sketch-box {
+      background: #FDFCF9;
+      border: 2px solid #5C7680;
+      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      box-shadow: 4px 5px 0px rgba(123, 179, 217, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .sketch-box:hover {
+      transform: translateY(-2px);
+      box-shadow: 6px 7px 0px rgba(107, 158, 120, 0.28);
+    }
+
+    .sketch-card-soft {
+      background: #FDFCF9;
+      border: 1.8px solid #849EA8;
+      border-radius: 18px 24px 16px 22px / 20px 16px 24px 18px;
+      box-shadow: 3px 4px 0px rgba(139, 184, 150, 0.22);
+    }
+
+    /* 手繪和紙膠帶裝飾 */
+    .washi-tape {
+      position: relative;
+    }
+    .washi-tape::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 78px;
+      height: 20px;
+      background: rgba(137, 188, 224, 0.45);
+      border-left: 2px dashed rgba(255, 255, 255, 0.6);
+      border-right: 2px dashed rgba(255, 255, 255, 0.6);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+      pointer-events: none;
+    }
+    .washi-tape-green::before {
+      background: rgba(139, 184, 150, 0.48);
+      transform: translateX(-50%) rotate(1.8deg);
+    }
+
+    /* 手繪底線 */
+    .sketch-underline {
+      background-image: linear-gradient(transparent 68%, rgba(137, 188, 224, 0.42) 68%);
+      padding: 0 4px;
+    }
+    .sketch-underline-green {
+      background-image: linear-gradient(transparent 68%, rgba(139, 184, 150, 0.42) 68%);
+      padding: 0 4px;
+    }
+
+    /* 封面翻頁動畫 */
+    #cover-view {
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: left center;
+    }
+    #cover-view.book-opened {
+      opacity: 0;
+      transform: perspective(1400px) rotateY(-22deg) scale(0.96);
+      pointer-events: none;
+    }
+
+    #main-app {
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    /* 隱藏捲軸但保留橫向滑動（手機版分頁列） */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 手繪勾選框 */
+    .hand-checkbox {
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border: 2px solid #4A8DB7;
+      border-radius: 6px 9px 5px 8px;
+      background-color: #FAF8F3;
+      cursor: pointer;
+      position: relative;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .hand-checkbox:checked {
+      background-color: #6B9E78;
+      border-color: #4E7D5A;
+    }
+    .hand-checkbox:checked::after {
+      content: "✓";
+      position: absolute;
+      color: #FFF;
+      font-size: 15px;
+      font-weight: bold;
+      left: 4px;
+      top: -2px;
+    }
+
+    /* 飄動雲朵微動畫 */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    /* 手繪拍立得相框樣式 */
+    .polaroid-frame {
+      background: #FDFCF9;
+      padding: 8px 8px 12px 8px;
+      border: 1.5px solid #B8C7CC;
+      border-radius: 12px 16px 14px 10px;
+      box-shadow: 2px 3px 0px rgba(123, 179, 217, 0.22);
+      position: relative;
+    }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-lake-200 selection:text-ink-900">
+
+  <!-- =========================================================
+       1. 封面頁 (COVER VIEW) - 優化手機滿版視窗與比例 (100dvh)
+       ========================================================= -->
+  <section id="cover-view" class="fixed inset-0 z-50 bg-[#EAE5D9] overflow-y-auto flex items-stretch justify-center p-0 sm:p-4 md:p-6">
+    <!-- 封面主容器：手機版完整貼合螢幕可視高度 100dvh，避免被網址列遮擋 -->
+    <div id="book-cover-card"
+         onclick="openHandbook(event)"
+         role="button"
+         tabindex="0"
+         aria-label="點擊翻開紐西蘭旅遊手冊"
+         class="group relative w-full max-w-5xl min-h-[100dvh] sm:min-h-[calc(100vh-3rem)] bg-[#F7F5EE] sm:rounded-r-3xl sm:rounded-l-lg shadow-[0_20px_50px_rgba(45,65,75,0.22)] overflow-hidden cursor-pointer border border-[#DCD6C8] transition-transform duration-300 flex flex-col">
+
+      <!-- 左側書背藍條 -->
+      <div class="absolute inset-y-0 left-0 w-3 sm:w-6 bg-[#89BCE0] z-20 shadow-[inset_-2px_0_4px_rgba(0,0,0,0.08)]"></div>
+
+      <!-- 上半部主視覺圖片區：手機版改用 52dvh 確保下方標題與按鈕同時完整出現在第一屏 -->
+      <div class="relative w-full h-[52dvh] sm:h-[63vh] min-h-[260px] pl-3 sm:pl-6 bg-[#D8E7F0] overflow-hidden shrink-0">
+        <img id="cover-photo"
+             src="image_378a3e.jpg"
+             alt="New Zealand Mount Cook & Lake Pukaki Road"
+             class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+             onload="this.classList.remove('hidden'); const fb = document.getElementById('cover-fallback-art'); if (fb) fb.classList.add('hidden');"
+             onerror="handleCoverImageFallback(this)" />
+
+        <!-- 備用 SVG 風景插畫（同構圖庫克山公路） -->
+        <div id="cover-fallback-art" class="w-full h-full relative">
+          <svg viewBox="0 0 900 540" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#87B8DE"/>
+                <stop offset="55%" stop-color="#C9DFEE"/>
+                <stop offset="100%" stop-color="#F7E4C8"/>
+              </linearGradient>
+              <linearGradient id="lakeGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#89CBE8"/>
+                <stop offset="60%" stop-color="#48A9D6"/>
+                <stop offset="100%" stop-color="#2E8BC0"/>
+              </linearGradient>
+              <linearGradient id="grassGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#E5B973"/>
+                <stop offset="55%" stop-color="#C98E44"/>
+                <stop offset="100%" stop-color="#9A682C"/>
+              </linearGradient>
+            </defs>
+            <rect width="900" height="270" fill="url(#skyGrad)"/>
+            <path d="M60,75 Q180,42 315,68 Q435,45 570,72 Q705,50 840,78 L840,120 Q660,104 495,120 Q285,104 60,120 Z" fill="#FFF8EE" opacity="0.8"/>
+            <path d="M135,135 Q270,114 405,135 Q555,116 735,136 L735,160 Q510,150 330,164 Q210,152 135,160 Z" fill="#F6DFC2" opacity="0.72"/>
+            <polygon points="0,245 140,170 250,212 350,150 465,204 570,178 675,216 795,165 900,206 900,265 0,265" fill="#7C8594"/>
+            <polygon points="350,150 318,180 342,184 356,172 374,188 400,180" fill="#FFFFFF"/>
+            <polygon points="140,170 116,192 138,195 162,186" fill="#F4F7FA" opacity="0.85"/>
+            <polygon points="570,178 548,198 572,200 594,192" fill="#F4F7FA" opacity="0.85"/>
+            <path d="M350,255 L900,255 L900,360 Q630,348 510,318 Q405,292 350,255 Z" fill="url(#lakeGrad)"/>
+            <path d="M0,245 Q270,245 465,296 Q630,338 900,344 L900,540 L0,540 Z" fill="url(#grassGrad)"/>
+            <g fill="#2E4631">
+              <polygon points="85,280 68,318 102,318"/>
+              <polygon points="124,272 104,318 144,318"/>
+              <polygon points="165,278 146,320 184,320"/>
+              <polygon points="206,284 188,322 224,322"/>
+              <polygon points="620,298 608,320 632,320"/>
+              <polygon points="646,296 634,320 658,320"/>
+            </g>
+            <path d="M185,540 C245,460 545,395 562,345 C572,312 472,290 412,270 L438,270 C505,290 608,312 596,348 C580,408 405,470 472,540 Z" fill="#3B3E42"/>
+            <path d="M202,540 C262,460 550,395 566,345 C576,312 478,290 418,270" fill="none" stroke="#EAEAEA" stroke-width="2.8"/>
+            <path d="M454,540 C390,470 576,408 590,348 C602,312 502,290 434,270" fill="none" stroke="#EAEAEA" stroke-width="2.8"/>
+            <path d="M328,540 C326,465 563,400 578,346 C589,312 488,290 426,270" fill="none" stroke="#E5A93B" stroke-width="3.5" stroke-dasharray="16 9"/>
+          </svg>
+        </div>
+
+        <!-- 右上角工具鈕群組：更換封面圖片 ＋ 匯出完整 HTML -->
+        <div onclick="event.stopPropagation()" class="absolute top-3 right-3 z-20 flex items-center gap-1.5">
+          <label title="選取本機封面照片"
+                 class="bg-cream-100/95 hover:bg-cream-100 text-ink-800 text-xs px-3 py-1.5 rounded-full border border-lake-300 shadow-md cursor-pointer flex items-center gap-1 backdrop-blur-sm transition font-bold">
+            <span>📷</span>
+            <span>更換封面圖</span>
+            <input type="file" accept="image/*" class="hidden" onchange="previewUploadedCover(event)" />
+          </label>
+          <button type="button" onclick="exportStandaloneHTML()" title="匯出內含所有照片的單一 index.html 檔案"
+                  class="bg-sage-500/95 hover:bg-sage-600 text-white text-xs px-2.5 sm:px-3 py-1.5 rounded-full border border-sage-600 shadow-md flex items-center gap-1 backdrop-blur-sm transition font-bold">
+            <span>⬇</span>
+            <span class="hidden sm:inline">匯出 HTML</span>
+            <span class="sm:hidden">匯出</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 下半部淺奶油底手寫排版區：手機版縮小上下內距，完整容納於第一屏 -->
+      <div class="relative flex-1 pl-7 sm:pl-14 pr-5 sm:pr-10 pt-5 sm:pt-9 pb-6 sm:pb-8 bg-[#F7F5EE] flex flex-col justify-between">
+        <div>
+          <h1 class="font-enhand text-3xl sm:text-6xl font-bold tracking-[0.12em] sm:tracking-[0.14em] text-[#7BB3D9] leading-none select-none">
+            NEW ZEALAND
+          </h1>
+          <div class="w-40 sm:w-80 h-[2.5px] bg-[#89BCE0] rounded-full my-3 sm:my-5"></div>
+          <p class="font-enhand text-lg sm:text-2xl font-bold tracking-[0.1em] text-[#7BB3D9]">
+            FEB.2027
+          </p>
+        </div>
+
+        <!-- 底部手繪開啟提示列：手機版改為直向堆疊避免文字擠壓 -->
+        <div class="mt-4 pt-3 border-t border-dashed border-lake-300/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2 text-sage-600 text-xs sm:text-base">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-sage-500 animate-float shrink-0" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10 22c-2.5 0-4-1.8-4-4 0-1.8 1.2-3.3 2.8-3.8C9.2 11.8 11.4 10 14 10c1.4 0 2.7.5 3.6 1.4C18.6 10.5 19.9 10 21.3 10c2.8 0 5 2.1 5.2 4.8 1.5.6 2.5 2 2.5 3.7 0 2.2-1.8 3.5-4 3.5H10z" fill="#FDFCF9"/>
+              <circle cx="26.5" cy="17.5" r="3" fill="#4A5559"/>
+              <line x1="12" y1="22" x2="12" y2="27" stroke-linecap="round"/>
+              <line x1="16" y1="22" x2="16" y2="27" stroke-linecap="round"/>
+              <line x1="21" y1="22" x2="21" y2="27" stroke-linecap="round"/>
+              <line x1="24" y1="22" x2="24" y2="27" stroke-linecap="round"/>
+            </svg>
+            <span>點擊封面任一處翻開手冊</span>
+          </div>
+
+          <button type="button"
+                  onclick="openHandbook(event)"
+                  class="w-full sm:w-auto justify-center shrink-0 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-lake-400 hover:bg-lake-500 text-white text-sm sm:text-base font-bold shadow-[2px_3px_0px_#356E94] transition active:translate-y-0.5">
+            <span>翻開手冊</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. 主手冊內容區 (MAIN HANDBOOK APP)
+       ========================================================= -->
+  <div id="main-app" class="opacity-0 pointer-events-none min-h-screen flex flex-col">
+
+    <!-- 頂部手繪導覽列 -->
+    <header class="sticky top-0 z-30 bg-cream-100/95 backdrop-blur-md border-b-2 border-dashed border-lake-300">
+      <div class="max-w-5xl mx-auto px-4 pt-3 pb-2">
+        <!-- 標題與返回封面按鈕 -->
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-2xl bg-lake-100 border-2 border-lake-400 flex items-center justify-center shadow-[2px_2px_0px_#8BB896]">
+              <svg class="w-6 h-6 text-lake-600" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 23L11 9l6 10 4-6 8 10H3z" fill="#E8F2EA"/>
+                <path d="M9 12.5l2 1.5 2-1.5"/>
+                <path d="M4 27c4-1.5 8 1.5 12 0s8 1.5 12 0" stroke="#4A8DB7"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-enhand text-lg sm:text-xl font-bold text-lake-600 leading-tight">NEW ZEALAND • Feb. 2027</div>
+              <div class="text-xs text-ink-700">紐西蘭 15 日自駕旅遊手冊</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button type="button"
+                    id="cloud-sync-btn"
+                    onclick="openCloudSyncModal()"
+                    title="設定小群組即時雲端同步（免註冊、輸入暗號即可共用）"
+                    class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream-50 hover:bg-lake-100 text-lake-600 border-2 border-lake-300 text-xs sm:text-sm font-bold transition shadow-[2px_2px_0px_rgba(123,179,217,0.3)]">
+              <span id="cloud-status-dot" class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+              <span id="cloud-status-text" class="hidden sm:inline">雲端同步</span>
+              <span class="sm:hidden">同步</span>
+            </button>
+            <button type="button"
+                    onclick="exportStandaloneHTML()"
+                    title="將目前封面、所有行程/餐廳照片與筆記打包下載為單一 index.html"
+                    class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-sage-500 hover:bg-sage-600 text-white border-2 border-sage-600 text-xs sm:text-sm font-bold transition shadow-[2px_2px_0px_#3D6648]">
+              <span>⬇</span>
+              <span class="hidden sm:inline">匯出完整 HTML</span>
+              <span class="sm:hidden">匯出</span>
+            </button>
+            <button type="button"
+                    onclick="backToCover()"
+                    class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream-50 hover:bg-lake-100 text-lake-600 border-2 border-lake-300 text-xs sm:text-sm font-bold transition shadow-[2px_2px_0px_rgba(123,179,217,0.3)]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+              </svg>
+              <span>回封面</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 四大分頁導覽列 (已移除獨立的景點與餐廳分頁，整合進總體行程每日連結中) -->
+        <nav aria-label="旅遊手冊分頁" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" data-tab="itinerary" onclick="switchTab('itinerary')"
+                  class="tab-btn flex items-center gap-1.5 px-4 py-2 rounded-t-xl rounded-b-lg text-sm sm:text-base font-bold whitespace-nowrap border-2 transition">
+            <span>🗓️</span><span>總體行程</span>
+          </button>
+          <button type="button" data-tab="notes" onclick="switchTab('notes')"
+                  class="tab-btn flex items-center gap-1.5 px-4 py-2 rounded-t-xl rounded-b-lg text-sm sm:text-base font-bold whitespace-nowrap border-2 transition">
+            <span>📌</span><span>注意事項</span>
+          </button>
+          <button type="button" data-tab="transport" onclick="switchTab('transport')"
+                  class="tab-btn flex items-center gap-1.5 px-4 py-2 rounded-t-xl rounded-b-lg text-sm sm:text-base font-bold whitespace-nowrap border-2 transition">
+            <span>🚐</span><span>交通</span>
+          </button>
+          <button type="button" data-tab="expenses" onclick="switchTab('expenses')"
+                  class="tab-btn flex items-center gap-1.5 px-4 py-2 rounded-t-xl rounded-b-lg text-sm sm:text-base font-bold whitespace-nowrap border-2 transition">
+            <span>💰</span><span>花費</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- 內容容器 -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+      <!-- =====================================================
+           分頁 1：總體行程 (ITINERARY OVERVIEW + DAY DETAIL VIEW)
+           ===================================================== -->
+      <section id="panel-itinerary" class="tab-panel space-y-6">
+
+        <!-- A. 總體行程總覽視圖 (維持原本卡片外觀，點擊任一天連結進入該天詳情) -->
+        <div id="itinerary-overview-view" class="space-y-6">
+          <div class="sketch-box washi-tape p-5 sm:p-6 bg-gradient-to-br from-cream-50 via-lake-100/40 to-sage-100/40">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-lake-400 text-white mb-2">
+                  2027年2月｜南半球盛夏・點擊任一天查看詳細行程與餐廳介紹
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-ink-900">
+                  紐西蘭南北島 15 日自駕慢旅
+                </h2>
+                <p class="text-sm sm:text-base text-ink-700 mt-1">
+                  奧克蘭進 → 中土世界哈比村 → 庫克海峽渡輪 → 蒂卡波星空 → 庫克山健行 → 皇后鎮與米爾福德峽灣
+                </p>
+              </div>
+              <!-- 區域篩選鈕 -->
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="filterItinerary('all')" id="itin-filter-all"
+                        class="itin-filter-btn px-3.5 py-1.5 rounded-full text-sm font-bold border-2 border-lake-500 bg-lake-500 text-white transition">
+                  全部 15 天
+                </button>
+                <button type="button" onclick="filterItinerary('north')" id="itin-filter-north"
+                        class="itin-filter-btn px-3.5 py-1.5 rounded-full text-sm font-bold border-2 border-sage-400 bg-cream-50 text-sage-600 hover:bg-sage-100 transition">
+                  🌿 北島 (D1–D5)
+                </button>
+                <button type="button" onclick="filterItinerary('south')" id="itin-filter-south"
+                        class="itin-filter-btn px-3.5 py-1.5 rounded-full text-sm font-bold border-2 border-lake-400 bg-cream-50 text-lake-600 hover:bg-lake-100 transition">
+                  🏔️ 南島 (D6–D15)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 每日行程卡片列表（每張卡片皆為可點擊連結，進入該日行程與餐廳詳情） -->
+          <div id="itinerary-list" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </div>
+
+        <!-- B. 單日詳細行程與餐廳介紹視圖 (點擊任一天後顯示，含一鍵回到總體行程) -->
+        <div id="itinerary-day-detail-view" class="hidden space-y-6"></div>
+
+      </section>
+
+      <!-- =====================================================
+           分頁 2：注意事項 (NOTES & CHECKLIST)
+           ===================================================== -->
+      <section id="panel-notes" class="tab-panel hidden space-y-6">
+        <!-- 頂部提醒卡 -->
+        <div class="sketch-box washi-tape-green p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl font-bold text-ink-900 flex items-center gap-2">
+                <span>📌</span><span>行前準備與紐西蘭海關／自駕須知</span>
+              </h2>
+              <p class="text-sm text-ink-700 mt-1">
+                勾選進度會自動儲存在您的瀏覽器中，出發前逐一確認不遺漏！
+              </p>
+            </div>
+            <div class="bg-sage-100 border-2 border-sage-400 rounded-2xl px-4 py-2 text-center">
+              <div class="text-xs text-sage-600 font-bold">打包完成度</div>
+              <div id="checklist-progress-text" class="font-enhand text-2xl font-bold text-sage-600">0 / 0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 互動打包與證件清單 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="checklist-container"></div>
+
+        <!-- 紐西蘭自駕與海關重點叮嚀卡片 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="sketch-card-soft p-5 border-l-4 border-l-lake-500">
+            <h3 class="text-lg font-bold text-lake-600 mb-3 flex items-center gap-2">
+              <span>🛂</span><span>極度嚴格的生物安全海關申報</span>
+            </h3>
+            <ul class="space-y-2 text-sm sm:text-base text-ink-800 leading-relaxed">
+              <li>• <strong>有帶必報 (Declare)</strong>：任何食物（泡麵、肉乾、堅果、茶包）、中藥材、木製品、蜂蜜皆須勾選申報，申報不罰，未申報當場罰款 NZD $400 起。</li>
+              <li>• <strong>登山鞋與露營裝備</strong>：鞋底不可沾有任何泥土或草籽，出發前務必刷洗乾淨。</li>
+              <li>• <strong>常備藥品</strong>：建議保留英文藥名包裝或醫師處方箋，避免攜帶含麻黃素之感冒藥。</li>
+            </ul>
+          </div>
+
+          <div class="sketch-card-soft p-5 border-l-4 border-l-sage-500">
+            <h3 class="text-lg font-bold text-sage-600 mb-3 flex items-center gap-2">
+              <span>🚗</span><span>右駕與紐西蘭交通規則守則</span>
+            </h3>
+            <ul class="space-y-2 text-sm sm:text-base text-ink-800 leading-relaxed">
+              <li>• <strong>靠左行駛</strong>：駕駛座在右側，轉彎口訣「小轉彎靠左、大轉彎靠左」，切勿逆向。</li>
+              <li>• <strong>圓環 (Roundabout)</strong>：一律<strong>順時針</strong>繞行，永遠禮讓右方來車。</li>
+              <li>• <strong>單線橋樑 (One-Lane Bridge)</strong>：南島極常見，紅色小箭頭方向需禮讓白色大箭頭來車。</li>
+              <li>• <strong>緊急求助電話</strong>：警察 / 救護車 / 消防皆撥打 <span class="font-enhand font-bold text-lake-600 text-lg">111</span>。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           分頁 3：交通 (TRANSPORTATION)
+           ===================================================== -->
+      <section id="panel-transport" class="tab-panel hidden space-y-6">
+        <div class="sketch-box washi-tape p-5 sm:p-6">
+          <h2 class="text-2xl font-bold text-ink-900 flex items-center gap-2">
+            <span>🚐</span><span>航班、南北島自駕租車與庫克海峽渡輪</span>
+          </h2>
+          <p class="text-sm text-ink-700 mt-1">整理所有移動接駁資訊，取車與搭船前可快速核對時間與注意事項。</p>
+        </div>
+
+        <!-- 1. 國際航班卡片 -->
+        <div class="sketch-card-soft p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xl font-bold text-lake-600 flex items-center gap-2">
+              <span>✈️</span><span>國際來回航班資訊</span>
+            </h3>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-lake-100 text-lake-600 border border-lake-300">
+              直飛 / 轉機範例
+            </span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-cream-100 border border-lake-200">
+              <div class="flex items-center justify-between text-xs font-bold text-lake-600 mb-1">
+                <span>去程 OUTBOUND</span>
+                <span>2027/02/06 (六)</span>
+              </div>
+              <div class="text-lg font-bold text-ink-900">台北 TPE → 奧克蘭 AKL</div>
+              <p class="text-sm text-ink-700 mt-1">紐西蘭航空 NZ78｜18:35 起飛 → 隔日 10:25 抵達</p>
+              <div class="mt-2 pt-2 border-t border-dashed border-lake-200 text-xs text-ink-700 flex justify-between">
+                <span>托運行李：23kg × 2 件</span>
+                <span>航廈：TPE T2 → AKL I</span>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-cream-100 border border-sage-200">
+              <div class="flex items-center justify-between text-xs font-bold text-sage-600 mb-1">
+                <span>回程 INBOUND</span>
+                <span>2027/02/20 (六)</span>
+              </div>
+              <div class="text-lg font-bold text-ink-900">基督城 CHC → 奧克蘭 → 台北 TPE</div>
+              <p class="text-sm text-ink-700 mt-1">紐西蘭航空｜07:00 CHC 出發 → 17:05 抵達 TPE</p>
+              <div class="mt-2 pt-2 border-t border-dashed border-sage-200 text-xs text-ink-700 flex justify-between">
+                <span>行李直掛台北桃園</span>
+                <span>預留 2.5 小時轉機</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 租車與庫克海峽渡輪 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- 租車資訊 -->
+          <div class="sketch-card-soft p-5 sm:p-6 space-y-3">
+            <h3 class="text-xl font-bold text-sage-600 flex items-center gap-2">
+              <span>🚙</span><span>南北島分段自駕租車</span>
+            </h3>
+            <div class="p-3.5 rounded-xl bg-sage-100/60 border border-sage-300 text-sm space-y-1.5">
+              <div class="font-bold text-ink-900">北島段（D2 – D5）：中型休旅 SUV</div>
+              <p class="text-ink-700">取車：奧克蘭市區 / 機場 → 還車：威靈頓渡輪碼頭</p>
+              <p class="text-xs text-sage-600 font-bold">✓ 建議保全險（Zero Excess 零自負額）</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-lake-100/60 border border-lake-300 text-sm space-y-1.5">
+              <div class="font-bold text-ink-900">南島段（D5 – D15）：四輪傳動 SUV</div>
+              <p class="text-ink-700">取車：皮克頓碼頭 (Picton) → 還車：基督城機場 (CHC)</p>
+              <p class="text-xs text-lake-600 font-bold">✓ 含擋風玻璃與輪胎險（南島碎石路多）</p>
+            </div>
+            <p class="text-xs text-ink-700 leading-relaxed">
+              💡 <strong>取車必備四寶</strong>：台灣駕照正本、國際駕照譯本（IDP）、護照、主駕駛人實體信用卡。
+            </p>
+          </div>
+
+          <!-- 庫克海峽渡輪 -->
+          <div class="sketch-card-soft p-5 sm:p-6 space-y-3">
+            <h3 class="text-xl font-bold text-lake-600 flex items-center gap-2">
+              <span>⛴️</span><span>庫克海峽渡輪 (Cook Strait Ferry)</span>
+            </h3>
+            <div class="p-3.5 rounded-xl bg-cream-100 border border-lake-300 text-sm space-y-1.5">
+              <div class="flex justify-between font-bold text-ink-900">
+                <span>Interislander / Bluebridge</span>
+                <span class="text-lake-600">航程約 3.5 小時</span>
+              </div>
+              <p class="text-ink-700">路線：北島威靈頓 (Wellington) ➔ 南島皮克頓 (Picton)</p>
+              <p class="text-ink-700">建議班次：13:30 開船（17:00 抵達，沿途欣賞馬爾堡峽灣）</p>
+            </div>
+            <ul class="text-xs sm:text-sm text-ink-700 space-y-1.5">
+              <li>• <strong>報到時間</strong>：開船前 <strong>60 分鐘</strong> 需完成行李托運與登船報到。</li>
+              <li>• <strong>暈船預防</strong>：庫克海峽風浪有時較大，建議開船前 30 分鐘服用暈船藥。</li>
+              <li>• <strong>省錢小撇步</strong>：多數租車公司禁止原車上渡輪，採「北島還車＋人搭船＋南島取車」最划算。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 3. 南島主要路段車程預估 -->
+        <div class="sketch-card-soft p-5 sm:p-6">
+          <h3 class="text-lg font-bold text-ink-900 mb-3 flex items-center gap-2">
+            <span>🗺️</span><span>主要自駕路段距離與實際預估時間（已含拍照休息）</span>
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+            <div class="p-3 rounded-xl bg-cream-100 border border-cream-300 flex items-center justify-between">
+              <span>奧克蘭 ➔ 哈比村 ➔ 羅托魯瓦</span>
+              <span class="font-enhand font-bold text-lake-600">235 km / 3.5h</span>
+            </div>
+            <div class="p-3 rounded-xl bg-cream-100 border border-cream-300 flex items-center justify-between">
+              <span>基督城 ➔ 蒂卡波湖 (Tekapo)</span>
+              <span class="font-enhand font-bold text-lake-600">225 km / 3h</span>
+            </div>
+            <div class="p-3 rounded-xl bg-cream-100 border border-cream-300 flex items-center justify-between">
+              <span>蒂卡波湖 ➔ 庫克山 (Mt Cook)</span>
+              <span class="font-enhand font-bold text-sage-600">105 km / 1.5h</span>
+            </div>
+            <div class="p-3 rounded-xl bg-cream-100 border border-cream-300 flex items-center justify-between">
+              <span>庫克山 ➔ 瓦納卡 (Wanaka)</span>
+              <span class="font-enhand font-bold text-sage-600">205 km / 2.5h</span>
+            </div>
+            <div class="p-3 rounded-xl bg-cream-100 border border-cream-300 flex items-center justify-between">
+              <span>瓦納卡 ➔ 箭鎮 ➔ 皇后鎮</span>
+              <span class="font-enhand font-bold text-lake-600">70 km / 1.5h</span>
+            </div>
+            <div class="p-3 rounded-xl bg-cream-100 border border-cream-300 flex items-center justify-between">
+              <span>皇后鎮 ➔ 蒂阿瑙 ➔ 米爾福德峽灣</span>
+              <span class="font-enhand font-bold text-lake-600">290 km / 4.5h</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           分頁 4：花費 (EXPENSES & BUDGET)
+           ===================================================== -->
+      <section id="panel-attractions" class="tab-panel hidden space-y-6">
+        <div class="sketch-box washi-tape-green p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold text-ink-900 flex items-center gap-2">
+              <span>🏔️</span><span>南北島必訪經典景點與體驗</span>
+            </h2>
+            <p class="text-sm text-ink-700 mt-1">每張景點卡皆可點擊「更換照片」上傳實拍圖，或新增自己的私房秘境！</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="filterAttractions('all')" id="attr-btn-all"
+                    class="attr-filter-btn px-3 py-1.5 rounded-full text-sm font-bold border-2 border-sage-500 bg-sage-500 text-white">
+              全部景點
+            </button>
+            <button type="button" onclick="filterAttractions('北島')" id="attr-btn-north"
+                    class="attr-filter-btn px-3 py-1.5 rounded-full text-sm font-bold border-2 border-sage-400 bg-cream-50 text-sage-600">
+              🌿 北島
+            </button>
+            <button type="button" onclick="filterAttractions('南島')" id="attr-btn-south"
+                    class="attr-filter-btn px-3 py-1.5 rounded-full text-sm font-bold border-2 border-lake-400 bg-cream-50 text-lake-600">
+              🏔️ 南島
+            </button>
+            <button type="button" onclick="toggleAddAttractionForm()"
+                    class="px-3.5 py-1.5 rounded-full text-sm font-bold border-2 border-lake-500 bg-lake-400 hover:bg-lake-500 text-white shadow-[2px_2px_0px_#356E94] transition">
+              ＋ 新增景點
+            </button>
+          </div>
+        </div>
+
+        <!-- 新增景點手繪折疊表單 -->
+        <div id="add-attraction-form-box" class="hidden sketch-card-soft p-5 bg-lake-100/40 border-2 border-lake-400">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-lg font-bold text-lake-600">✏️ 新增私房景點卡片</h3>
+            <button type="button" onclick="toggleAddAttractionForm()" class="text-sm text-ink-700 hover:text-ink-900">✕ 關閉</button>
+          </div>
+          <form onsubmit="submitNewAttraction(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 text-sm">
+            <select id="new-attr-island" class="sm:col-span-2 px-3 py-2 rounded-xl border-2 border-lake-300 bg-white font-bold">
+              <option value="南島">🏔️ 南島</option>
+              <option value="北島">🌿 北島</option>
+            </select>
+            <input id="new-attr-area" type="text" required placeholder="地區（例：蒂卡波湖 Tekapo）"
+                   class="sm:col-span-4 px-3 py-2 rounded-xl border-2 border-lake-300 bg-white" />
+            <input id="new-attr-name" type="text" required placeholder="景點名稱（例：約翰山天文台）"
+                   class="sm:col-span-6 px-3 py-2 rounded-xl border-2 border-lake-300 bg-white" />
+            <input id="new-attr-status" type="text" placeholder="門票狀態（例：免費景點 / 需預訂）"
+                   class="sm:col-span-4 px-3 py-2 rounded-xl border-2 border-lake-300 bg-white" />
+            <input id="new-attr-map" type="text" placeholder="Google 地圖搜尋關鍵字"
+                   class="sm:col-span-4 px-3 py-2 rounded-xl border-2 border-lake-300 bg-white" />
+            <label class="sm:col-span-4 px-3 py-2 rounded-xl border-2 border-dashed border-sage-400 bg-white hover:bg-sage-100/40 cursor-pointer flex items-center justify-center gap-1.5 font-bold text-sage-600">
+              <span>📷 上傳景點照片</span>
+              <span id="new-attr-photo-label" class="text-xs font-normal text-ink-700 truncate">（選填）</span>
+              <input id="new-attr-photo-file" type="file" accept="image/*" class="hidden"
+                     onchange="handleNewCardPhotoSelect(event, 'attr')" />
+            </label>
+            <textarea id="new-attr-desc" rows="2" required placeholder="寫下景點特色、拍照建議或停留時間..."
+                      class="sm:col-span-10 px-3 py-2 rounded-xl border-2 border-lake-300 bg-white"></textarea>
+            <button type="submit"
+                    class="sm:col-span-2 py-2 px-4 rounded-xl bg-sage-500 hover:bg-sage-600 text-white font-bold shadow-[2px_2px_0px_#4E7D5A] transition">
+              儲存景點
+            </button>
+          </form>
+        </div>
+
+        <div id="attractions-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </section>
+
+      <!-- =====================================================
+           分頁 5：餐廳 (RESTAURANTS)
+           ===================================================== -->
+      <section id="panel-restaurants" class="tab-panel hidden space-y-6">
+        <div class="sketch-box washi-tape p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold text-ink-900 flex items-center gap-2">
+              <span>🍽️</span><span>紐西蘭口碑餐廳與甜點咖啡清單</span>
+            </h2>
+            <p class="text-sm text-ink-700 mt-1">每間餐廳皆附美食寫真與地圖連結，也可點擊「更換照片」或新增口袋名單！</p>
+          </div>
+          <button type="button" onclick="toggleAddRestaurantForm()"
+                  class="self-start sm:self-auto px-3.5 py-1.5 rounded-full text-sm font-bold border-2 border-sage-500 bg-sage-500 hover:bg-sage-600 text-white shadow-[2px_2px_0px_#4E7D5A] transition">
+            ＋ 新增餐廳
+          </button>
+        </div>
+
+        <!-- 新增餐廳手繪折疊表單 -->
+        <div id="add-restaurant-form-box" class="hidden sketch-card-soft p-5 bg-sage-100/40 border-2 border-sage-400">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-lg font-bold text-sage-600">🍴 新增口袋美食餐廳</h3>
+            <button type="button" onclick="toggleAddRestaurantForm()" class="text-sm text-ink-700 hover:text-ink-900">✕ 關閉</button>
+          </div>
+          <form onsubmit="submitNewRestaurant(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 text-sm">
+            <input id="new-rest-city" type="text" required placeholder="城市（例：皇后鎮 Queenstown）"
+                   class="sm:col-span-4 px-3 py-2 rounded-xl border-2 border-sage-300 bg-white" />
+            <input id="new-rest-name" type="text" required placeholder="餐廳名稱（例：Flame Bar & Grill）"
+                   class="sm:col-span-5 px-3 py-2 rounded-xl border-2 border-sage-300 bg-white" />
+            <select id="new-rest-price" class="sm:col-span-3 px-3 py-2 rounded-xl border-2 border-sage-300 bg-white font-bold">
+              <option value="$">價位 $</option>
+              <option value="$$" selected>價位 $$</option>
+              <option value="$$$">價位 $$$</option>
+            </select>
+            <input id="new-rest-must" type="text" required placeholder="必點推薦菜色（例：碳烤豬肋排）"
+                   class="sm:col-span-6 px-3 py-2 rounded-xl border-2 border-sage-300 bg-white" />
+            <label class="sm:col-span-6 px-3 py-2 rounded-xl border-2 border-dashed border-lake-400 bg-white hover:bg-lake-100/40 cursor-pointer flex items-center justify-center gap-1.5 font-bold text-lake-600">
+              <span>📷 上傳美食照片</span>
+              <span id="new-rest-photo-label" class="text-xs font-normal text-ink-700 truncate">（選填）</span>
+              <input id="new-rest-photo-file" type="file" accept="image/*" class="hidden"
+                     onchange="handleNewCardPhotoSelect(event, 'rest')" />
+            </label>
+            <textarea id="new-rest-note" rows="2" required placeholder="訂位提醒、營業時間或推薦心得..."
+                      class="sm:col-span-10 px-3 py-2 rounded-xl border-2 border-sage-300 bg-white"></textarea>
+            <button type="submit"
+                    class="sm:col-span-2 py-2 px-4 rounded-xl bg-lake-400 hover:bg-lake-500 text-white font-bold shadow-[2px_2px_0px_#356E94] transition">
+              儲存餐廳
+            </button>
+          </form>
+        </div>
+
+        <div id="restaurants-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </section>
+
+      <!-- =====================================================
+           分頁 6：花費 (EXPENSES & BUDGET)
+           ===================================================== -->
+      <section id="panel-expenses" class="tab-panel hidden space-y-6">
+        <!-- 預算總覽與匯率換算卡片 -->
+        <div class="sketch-box washi-tape-green p-5 sm:p-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b-2 border-dashed border-sage-300">
+            <div>
+              <h2 class="text-2xl font-bold text-ink-900 flex items-center gap-2">
+                <span>💰</span><span>2027 紐西蘭旅行預算與記帳本</span>
+              </h2>
+              <p class="text-sm text-ink-700 mt-1">支援紐幣 (NZD) 即時換算新台幣 (TWD)，資料自動保存在本機。</p>
+            </div>
+
+            <!-- 可編輯匯率與總預算設定 -->
+            <div class="flex flex-wrap items-center gap-3 bg-cream-100 p-3 rounded-2xl border border-lake-300">
+              <div class="text-xs">
+                <label for="exchange-rate-input" class="block text-ink-700 font-bold mb-0.5">匯率 (1 NZD = TWD)</label>
+                <input id="exchange-rate-input" type="number" step="0.1" value="19.5"
+                       onchange="updateBudgetSettings()"
+                       class="w-24 px-2.5 py-1 rounded-lg border border-lake-400 bg-white font-enhand text-base font-bold text-lake-600 focus:outline-none" />
+              </div>
+              <div class="text-xs">
+                <label for="total-budget-input" class="block text-ink-700 font-bold mb-0.5">總預算 (NZD)</label>
+                <input id="total-budget-input" type="number" step="100" value="6500"
+                       onchange="updateBudgetSettings()"
+                       class="w-28 px-2.5 py-1 rounded-lg border border-sage-400 bg-white font-enhand text-base font-bold text-sage-600 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 三大數據指標卡片 -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-5">
+            <div class="p-4 rounded-2xl bg-lake-100/70 border-2 border-lake-300">
+              <div class="text-xs font-bold text-lake-600">總預算目標</div>
+              <div id="stat-budget-nzd" class="font-enhand text-2xl sm:text-3xl font-bold text-ink-900 mt-1">NZD $6,500</div>
+              <div id="stat-budget-twd" class="text-xs text-ink-700 mt-0.5">≈ NT$ 126,750</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-sage-100/80 border-2 border-sage-400">
+              <div class="text-xs font-bold text-sage-600">目前已花費</div>
+              <div id="stat-spent-nzd" class="font-enhand text-2xl sm:text-3xl font-bold text-sage-600 mt-1">NZD $0</div>
+              <div id="stat-spent-twd" class="text-xs text-ink-700 mt-0.5">≈ NT$ 0</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-cream-100 border-2 border-lake-300">
+              <div class="text-xs font-bold text-ink-700">剩餘可用預算</div>
+              <div id="stat-remain-nzd" class="font-enhand text-2xl sm:text-3xl font-bold text-lake-600 mt-1">NZD $6,500</div>
+              <div id="stat-remain-twd" class="text-xs text-ink-700 mt-0.5">≈ NT$ 126,750</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 各分類支出比例與新增花費表單 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- 左側：分類統計進度條 (5 cols) -->
+          <div class="lg:col-span-5 sketch-card-soft p-5 space-y-4">
+            <h3 class="text-lg font-bold text-ink-900 flex items-center gap-2">
+              <span>📊</span><span>分類花費分佈</span>
+            </h3>
+            <div id="category-breakdown" class="space-y-3.5"></div>
+          </div>
+
+          <!-- 右側：新增花費與明細表 (7 cols) -->
+          <div class="lg:col-span-7 sketch-card-soft p-5 space-y-4">
+            <h3 class="text-lg font-bold text-ink-900 flex items-center gap-2">
+              <span>✏️</span><span>新增一筆花費</span>
+            </h3>
+            <form onsubmit="addExpenseItem(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+              <select id="exp-category"
+                      class="sm:col-span-3 px-3 py-2 rounded-xl border-2 border-lake-300 bg-cream-50 text-sm font-bold text-ink-800 focus:outline-none focus:border-lake-500">
+                <option value="機票">✈️ 機票</option>
+                <option value="住宿">🏡 住宿</option>
+                <option value="交通油資">🚐 交通油資</option>
+                <option value="門票體驗">🎟️ 門票體驗</option>
+                <option value="餐飲美食">🍔 餐飲美食</option>
+                <option value="伴手禮">🛍️ 伴手禮</option>
+              </select>
+              <input id="exp-payer" type="text" placeholder="付款人（例：小明）"
+                     class="sm:col-span-2 px-3 py-2 rounded-xl border-2 border-sage-300 bg-cream-50 text-sm focus:outline-none focus:border-sage-500" />
+              <input id="exp-title" type="text" required placeholder="項目名稱（例：Fergburger 漢堡）"
+                     class="sm:col-span-3 px-3 py-2 rounded-xl border-2 border-lake-300 bg-cream-50 text-sm focus:outline-none focus:border-lake-500" />
+              <input id="exp-amount" type="number" step="0.01" min="0" required placeholder="金額 (NZD)"
+                     class="sm:col-span-2 px-3 py-2 rounded-xl border-2 border-lake-300 bg-cream-50 font-enhand text-base focus:outline-none focus:border-lake-500" />
+              <button type="submit"
+                      class="sm:col-span-2 py-2 px-3 rounded-xl bg-sage-500 hover:bg-sage-600 text-white font-bold text-sm shadow-[2px_2px_0px_#4E7D5A] transition">
+                ＋加入
+              </button>
+            </form>
+
+            <!-- 明細清單 -->
+            <div class="pt-2">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-ink-700">支出明細紀錄</span>
+                <button type="button" onclick="resetExpensesToSample()"
+                        class="text-xs text-lake-600 hover:underline">
+                  恢復預設範例
+                </button>
+              </div>
+              <div id="expense-list" class="divide-y divide-dashed divide-lake-200 max-h-[360px] overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 手繪風格頁尾 -->
+    <footer class="max-w-5xl w-full mx-auto px-4 py-6 text-center text-xs sm:text-sm text-ink-700 border-t border-dashed border-lake-300 mt-8">
+      <p class="font-enhand text-base text-lake-600 font-bold">NEW ZEALAND • Feb. 2027 Travel Handbook</p>
+      <p class="mt-1">願南半球的湖光山色與滿天星斗，成為 2027 年二月最美好的回憶 🌿🏔️</p>
+    </footer>
+  </div>
+
+  <!-- 自訂手繪提示訊息框 (取代 alert) -->
+  <div id="toast-box"
+       class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-ink-900 text-cream-50 px-4 py-2.5 rounded-2xl shadow-lg text-sm flex items-center gap-2 border border-lake-400">
+    <span>✨</span>
+    <span id="toast-message">已儲存變更</span>
+  </div>
+
+  <!-- 雲端即時同步設定視窗 (Firebase 小群組共用 + 離線自動補傳) -->
+  <div id="cloud-sync-modal" class="hidden fixed inset-0 z-[60] bg-ink-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="sketch-box w-full max-w-lg p-5 sm:p-6 bg-cream-50 relative max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-xl font-bold text-lake-600 flex items-center gap-2">
+          <span>☁️</span><span>小群組即時雲端同步</span>
+        </h3>
+        <button type="button" onclick="closeCloudSyncModal()" class="w-8 h-8 rounded-full hover:bg-cream-200 text-ink-700 font-bold">✕</button>
+      </div>
+      <p class="text-xs sm:text-sm text-ink-700 mb-4 leading-relaxed">
+        只要貼上一次免費的 Firebase 設定碼並設定一組專屬「群組暗號」，旅伴打開同一個 GitHub 網址輸入相同暗號，即可<strong>即時共用花費記帳、每日筆記與打包清單</strong>（沒網路時先存本機，有網路自動補傳）。
+      </p>
+
+      <div class="space-y-3 text-sm">
+        <div>
+          <label for="cloud-room-code" class="block font-bold text-ink-800 mb-1">1. 群組暗號（建議英文＋數字，避免被陌生人猜到）</label>
+          <input id="cloud-room-code" type="text" placeholder="例如：NZ2027_KiwiTrip88"
+                 class="w-full px-3 py-2 rounded-xl border-2 border-lake-300 bg-white focus:outline-none focus:border-lake-500" />
+        </div>
+        <div>
+          <label for="cloud-firebase-config" class="block font-bold text-ink-800 mb-1">2. Firebase 設定碼 (JSON)</label>
+          <textarea id="cloud-firebase-config" rows="5"
+                    placeholder='貼上類似 {"apiKey":"...","authDomain":"...","projectId":"..."} 的設定物件'
+                    class="w-full px-3 py-2 rounded-xl border-2 border-lake-300 bg-white font-mono text-xs focus:outline-none focus:border-lake-500"></textarea>
+        </div>
+        <div id="cloud-modal-status" class="text-xs px-3 py-2 rounded-xl bg-lake-100/70 text-lake-600 font-bold">
+          目前狀態：本機單機模式（尚未連結雲端）
+        </div>
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="disconnectCloudSync()"
+                  class="px-4 py-2 rounded-full bg-cream-200 hover:bg-cream-300 text-ink-700 text-xs sm:text-sm font-bold transition">
+            中斷連線（回本機）
+          </button>
+          <button type="button" onclick="saveAndConnectCloudSync()"
+                  class="px-5 py-2 rounded-full bg-sage-500 hover:bg-sage-600 text-white text-xs sm:text-sm font-bold shadow-[2px_2px_0px_#4E7D5A] transition">
+            儲存並啟用同步
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ---------------------------------------------------------
+       A. 封面圖片載入備援、上傳預覽與匯出獨立 HTML
+       --------------------------------------------------------- */
+    const COVER_FALLBACK_ORDER = [
+      'image_378a3e.jpg',
+      'image_378a3e.jpg.webp',
+      'cover.jpg',
+      'cover.webp'
+    ];
+    let coverFallbackIndex = 0;
+
+    const FALLBACK_SCENIC_SVG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380"><rect width="600" height="380" fill="#E6F2F8"/><polygon points="0,300 130,170 240,250 360,130 490,250 600,190 600,380 0,380" fill="#89BCE0"/><polygon points="360,130 322,175 352,182 372,162 400,180" fill="#FFFFFF"/><path d="M0,310 Q180,285 340,315 T600,300 L600,380 L0,380 Z" fill="#8BB896"/><text x="300" y="348" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#FDFCF9" font-weight="bold">New Zealand Scenic</text></svg>`
+    );
+
+    const FALLBACK_FOOD_SVG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380"><rect width="600" height="380" fill="#E8F2EA"/><circle cx="300" cy="190" r="105" fill="#FDFCF9" stroke="#6B9E78" stroke-width="8"/><circle cx="300" cy="190" r="78" fill="#FAF8F3" stroke="#C5E1F2" stroke-width="3" stroke-dasharray="8 6"/><text x="300" y="198" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#4E7D5A" font-weight="bold">NZ Food</text></svg>`
+    );
+
+    function handleCoverImageFallback(imgEl) {
+      coverFallbackIndex++;
+      if (coverFallbackIndex < COVER_FALLBACK_ORDER.length) {
+        imgEl.src = COVER_FALLBACK_ORDER[coverFallbackIndex];
+        return;
+      }
+      imgEl.classList.add('hidden');
+      const fallbackArt = document.getElementById('cover-fallback-art');
+      if (fallbackArt) fallbackArt.classList.remove('hidden');
+    }
+
+    function restoreSavedCover() {
+      const savedCover = localStorage.getItem('nz2027_custom_cover');
+      const imgEl = document.getElementById('cover-photo');
+      const fallbackArt = document.getElementById('cover-fallback-art');
+      if (savedCover && imgEl) {
+        imgEl.src = savedCover;
+        imgEl.classList.remove('hidden');
+        if (fallbackArt) fallbackArt.classList.add('hidden');
+      } else if (imgEl) {
+        // 若尚未有本機自訂封面，嘗試載入候選檔名；若皆失敗則保留手繪風景插畫
+        imgEl.src = COVER_FALLBACK_ORDER[0];
+      }
+    }
+
+    function compressImageFile(file, maxWidth = 1000, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            // 統一輸出標準 JPEG DataURL，避免部分瀏覽器或圖床產生 .webp 副檔名
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function previewUploadedCover(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressImageFile(file, 1280, 0.84);
+        localStorage.setItem('nz2027_custom_cover', dataUrl);
+        restoreSavedCover();
+        showToast('已更新並儲存封面照片！');
+      } catch (e) {
+        showToast('封面照片讀取失敗');
+      }
+    }
+
+    function exportStandaloneHTML() {
+      try {
+        const snapshot = {
+          cover: localStorage.getItem('nz2027_custom_cover') || '',
+          dayNotes: localStorage.getItem('nz2027_day_notes') || '',
+          checklist: localStorage.getItem('nz2027_checklist') || '',
+          dayDetails: localStorage.getItem('nz2027_day_details_v1') || '',
+          expenses: localStorage.getItem('nz2027_expenses') || '',
+          budgetSettings: localStorage.getItem('nz2027_budget_settings') || ''
+        };
+        const snapshotTag = `<script>window.__NZ2027_SNAPSHOT__ = ${JSON.stringify(snapshot)};<\/script>`;
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML.replace('<head>', '<head>\n' + snapshotTag);
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        a.setAttribute('type', 'text/html');
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('已匯出內含所有照片與資料的 index.html！');
+      } catch (e) {
+        showToast('匯出失敗，請稍後再試');
+      }
+    }
+
+    /* ---------------------------------------------------------
+       B. 翻開手冊、回封面與分頁切換
+       --------------------------------------------------------- */
+    function openHandbook(event) {
+      if (event) event.stopPropagation();
+      const cover = document.getElementById('cover-view');
+      const mainApp = document.getElementById('main-app');
+      if (cover) cover.classList.add('book-opened');
+      if (mainApp) {
+        mainApp.classList.remove('opacity-0', 'pointer-events-none');
+      }
+    }
+
+    function backToCover() {
+      const cover = document.getElementById('cover-view');
+      const mainApp = document.getElementById('main-app');
+      if (cover) cover.classList.remove('book-opened');
+      if (mainApp) {
+        mainApp.classList.add('opacity-0', 'pointer-events-none');
+      }
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== `panel-${tabName}`);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.className = 'tab-btn flex items-center gap-1.5 px-4 py-2 rounded-t-xl rounded-b-lg text-sm sm:text-base font-bold whitespace-nowrap border-2 transition ' +
+          (isActive
+            ? 'bg-lake-500 text-white border-lake-600 shadow-[2px_2px_0px_#356E94]'
+            : 'bg-cream-50 text-ink-700 border-lake-200 hover:bg-lake-100/60');
+      });
+    }
+
+    /* ---------------------------------------------------------
+       C. 分頁 1：總體行程資料、篩選與單日詳情切換
+       --------------------------------------------------------- */
+    const DEFAULT_ITINERARY = [
+      { day: 1, date: '2/6 (六)', island: '北島', title: '台北出發 → 奧克蘭飛行日', route: 'TPE → AKL', highlight: '傍晚搭乘紐西蘭航空直飛奧克蘭，調整時差迎接南半球盛夏。', activities: [{ id: 'd1a1', time: '18:35', name: '桃園國際機場 T2 起飛', desc: '搭乘 NZ78 前往奧克蘭，建議於機上多補充水分並適度休息。', mapQuery: 'Taoyuan International Airport Terminal 2' }], restaurants: [{ id: 'd1r1', meal: '機上餐食', name: '紐西蘭航空機上餐點', mustOrder: '紐西蘭白酒與冰淇淋', note: '航程約 10.5 小時。', mapQuery: 'Auckland Airport' }] },
+      { day: 2, date: '2/7 (日)', island: '北島', title: '抵達奧克蘭・港灣散步', route: 'AKL 機場 → 市區', highlight: '取車入住市區飯店，傍晚於 Viaduct Harbour 港灣散步吃晚餐。', activities: [{ id: 'd2a1', time: '15:00', name: 'Viaduct Harbour 港灣', desc: '沿著遊艇碼頭散步，感受奧克蘭帆船之都的陽光海風。', mapQuery: 'Viaduct Harbour Auckland' }], restaurants: [{ id: 'd2r1', meal: '晚餐', name: 'Depot Eatery', mustOrder: '生蠔、烤羊排與生魚塔可', note: '奧克蘭人氣名店，建議提早排隊。', mapQuery: 'Depot Eatery Auckland' }] },
+      { day: 3, date: '2/8 (一)', island: '北島', title: '哈比村電影場景＆羅托魯瓦', route: '奧克蘭 → 瑪塔瑪塔 → 羅托魯瓦', highlight: '走進魔戒夏爾哈比村，傍晚抵達地熱城市羅托魯瓦泡溫泉。', activities: [{ id: 'd3a1', time: '10:30', name: '哈比村 (Hobbiton)', desc: '導覽行程含綠龍酒館飲品一杯，建議事先預訂。', mapQuery: 'Hobbiton Movie Set' }], restaurants: [{ id: 'd3r1', meal: '晚餐', name: 'Eat Streat 美食街', mustOrder: '現烤披薩與精釀啤酒', note: '羅托魯瓦最熱鬧的餐飲街區。', mapQuery: 'Eat Streat Rotorua' }] },
+      { day: 4, date: '2/9 (二)', island: '北島', title: '懷奧塔普地熱＆陶波湖', route: '羅托魯瓦 → 陶波湖', highlight: '欣賞五彩香檳池地熱奇景，下午沿湖畔漫步看胡卡瀑布。', activities: [{ id: 'd4a1', time: '09:30', name: '懷奧塔普地熱公園', desc: '必看上午 10:15 諾克斯夫人間歇泉噴發與香檳池。', mapQuery: 'Wai-O-Tapu Thermal Wonderland' }], restaurants: [{ id: 'd4r1', meal: '午餐', name: 'Huka Prawn Park', mustOrder: '鮮甜大蝦拼盤', note: '位於懷卡托河畔的特色餐廳。', mapQuery: 'Huka Prawn Park Taupo' }] },
+      { day: 5, date: '2/10 (三)', island: '北島', title: '威靈頓＆庫克海峽渡輪', route: '陶波 → 威靈頓 → 皮克頓', highlight: '北島還車搭乘渡輪橫越庫克海峽，傍晚抵達南島皮克頓取車。', activities: [{ id: 'd5a1', time: '13:30', name: '庫克海峽渡輪', desc: '航程約 3.5 小時，接近皮克頓時峽灣風景極美。', mapQuery: 'Interislander Wellington Terminal' }], restaurants: [{ id: 'd5r1', meal: '晚餐', name: 'Le Cafe Picton', mustOrder: '紐西蘭淡菜鍋', note: '皮克頓碼頭旁的景觀咖啡餐館。', mapQuery: 'Le Cafe Picton' }] },
+      { day: 6, date: '2/11 (四)', island: '南島', title: '凱庫拉海岸與龍蝦美食', route: '皮克頓 → 凱庫拉', highlight: '沿著絕美 1 號海岸公路南下，探訪野生海豹棲息地。', activities: [{ id: 'd6a1', time: '14:00', name: 'Point Kean 海豹聚落', desc: '近距離觀察野生毛皮海豹在礁岩上曬太陽。', mapQuery: 'Point Kean Viewpoint Kaikoura' }], restaurants: [{ id: 'd6r1', meal: '午餐', name: 'Nin’s Bin 龍蝦餐車', mustOrder: '現煮蒜香龍蝦', note: '停靠在海邊公路旁的經典餐車。', mapQuery: 'Nins Bin Kaikoura' }] },
+      { day: 7, date: '2/12 (五)', island: '南島', title: '基督城花園城市巡禮', route: '凱庫拉 → 基督城', highlight: '抵達南島最大城市，漫步雅芳河畔、紙板大教堂與植物園。', activities: [{ id: 'd7a1', time: '14:30', name: '基督城植物園', desc: '免費入場，盛夏花卉盛開非常適合散步野餐。', mapQuery: 'Christchurch Botanic Gardens' }], restaurants: [{ id: 'd7r1', meal: '晚餐', name: 'Riverside Market', mustOrder: '各國手作料理與冰淇淋', note: '室內文創市集，選擇豐富。', mapQuery: 'Riverside Market Christchurch' }] },
+      { day: 8, date: '2/13 (六)', island: '南島', title: '蒂卡波湖・好牧羊人教堂', route: '基督城 → 蒂卡波湖', highlight: '拜訪夢幻土耳其藍湖泊，夜晚在國際暗空保護區欣賞滿天銀河。', activities: [{ id: 'd8a1', time: '16:00', name: '好牧羊人教堂', desc: '蒂卡波湖畔最經典地標，日落與星空攝影聖地。', mapQuery: 'Church of the Good Shepherd Tekapo' }], restaurants: [{ id: 'd8r1', meal: '晚餐', name: 'Kohan Restaurant', mustOrder: '庫克山鮭魚定食', note: '南島超人氣日式餐廳，務必提前預約。', mapQuery: 'Kohan Restaurant Lake Tekapo' }] },
+      { day: 9, date: '2/14 (日)', island: '南島', title: '普卡基湖＆庫克山健行', route: '蒂卡波 → 普卡基湖 → 庫克山', highlight: '駛過最美 8 號公路封面路段，挑戰經典胡克谷步道 (Hooker Valley)。', activities: [{ id: 'd9a1', time: '10:30', name: 'Hooker Valley Track', desc: '來回約 3 小時平緩步道，終點可眺望冰河湖與庫克山主峰。', mapQuery: 'Hooker Valley Track' }], restaurants: [{ id: 'd9r1', meal: '午餐', name: 'Mt Cook Alpine Salmon', mustOrder: '現切普卡基湖生鮭魚', note: '位於普卡基湖畔遊客中心旁。', mapQuery: 'Mt Cook Alpine Salmon' }] },
+      { day: 10, date: '2/15 (一)', island: '南島', title: '瓦納卡湖與孤獨的樹', route: '庫克山 → 瓦納卡', highlight: '穿越林迪斯隘口抵達度假小鎮瓦納卡，在湖畔放鬆發呆。', activities: [{ id: 'd10a1', time: '16:30', name: 'That Wanaka Tree', desc: '湖中生長的孤獨柳樹，黃昏光線最柔和。', mapQuery: 'That Wanaka Tree' }], restaurants: [{ id: 'd10r1', meal: '晚餐', name: 'Big Fig Wanaka', mustOrder: '慢燉肉類拼盤', note: '主打新鮮健康慢食的人氣小館。', mapQuery: 'Big Fig Wanaka' }] },
+      { day: 11, date: '2/16 (二)', island: '南島', title: '箭鎮淘金古鎮 → 皇后鎮', route: '瓦納卡 → 箭鎮 → 皇后鎮', highlight: '逛訪充滿歷史感的箭鎮老街，傍晚入住冒險之都皇后鎮。', activities: [{ id: 'd11a1', time: '11:00', name: '箭鎮主街 (Arrowtown)', desc: '保留 19 世紀淘金時代木屋建築與精品小店。', mapQuery: 'Buckingham Street Arrowtown' }], restaurants: [{ id: 'd11r1', meal: '晚餐', name: 'Fergburger', mustOrder: '經典大漢堡 Fergburger', note: '皇后鎮必吃名店，建議離峰時段前往。', mapQuery: 'Fergburger Queenstown' }] },
+      { day: 12, date: '2/17 (三)', island: '南島', title: '皇后鎮纜車與滑板車體驗', route: '皇后鎮市區', highlight: '搭乘天空纜車俯瞰瓦卡蒂普湖，體驗刺激的 Luge 滑板車。', activities: [{ id: 'd12a1', time: '10:00', name: 'Skyline Queenstown', desc: '含纜車來回與 3 次滑板車體驗，山頂視野極佳。', mapQuery: 'Skyline Queenstown' }], restaurants: [{ id: 'd12r1', meal: '晚餐', name: 'Flame Bar & Grill', mustOrder: '碳烤豬肋排', note: '南非風味燒烤名店，份量十足。', mapQuery: 'Flame Bar and Grill Queenstown' }] },
+      { day: 13, date: '2/18 (四)', island: '南島', title: '米爾福德峽灣奇景遊船', route: '皇后鎮 → 米爾福德峽灣', highlight: '搭乘景觀遊船穿梭高聳峭壁與瀑布之間，近距離感受世界遺產魅力。', activities: [{ id: 'd13a1', time: '13:00', name: 'Milford Sound Cruise', desc: '航程約 2 小時，有機會看見海豚與海豹。', mapQuery: 'Milford Sound Visitor Terminal' }], restaurants: [{ id: 'd13r1', meal: '晚餐', name: 'Redcliff Cafe Te Anau', mustOrder: '紐西蘭羊排與鹿肉', note: '位於蒂阿瑙小鎮的溫馨餐館。', mapQuery: 'Redcliff Cafe Te Anau' }] },
+      { day: 14, date: '2/19 (五)', island: '南島', title: '返回基督城・最後採買', route: '蒂阿瑙 → 基督城', highlight: '整理滿滿的紐西蘭照片與伴手禮，準備隔日返台航班。', activities: [{ id: 'd14a1', time: '15:00', name: '基督城機場周邊採買', desc: '補齊麥蘆卡蜂蜜、綿羊油與紐西蘭巧克力。', mapQuery: 'Spitfire Square Christchurch' }], restaurants: [{ id: 'd14r1', meal: '晚餐', name: 'Lonestar Christchurch', mustOrder: '經典肋眼牛排', note: '紐西蘭在地老字號家庭餐廳。', mapQuery: 'Lonestar Christchurch' }] },
+      { day: 15, date: '2/20 (六)', island: '南島', title: '基督城 → 奧克蘭 → 台北', route: 'CHC → AKL → TPE', highlight: '清晨還車搭機，帶著南半球的藍天綠地與回憶平安返家。', activities: [{ id: 'd15a1', time: '07:00', name: '基督城國際機場', desc: '預留 2 小時辦理還車與報到手續。', mapQuery: 'Christchurch International Airport' }], restaurants: [{ id: 'd15r1', meal: '早餐', name: '機場咖啡館', mustOrder: 'Flat White 澳白咖啡', note: '登機前最後一杯道地紐西蘭咖啡。', mapQuery: 'Christchurch Airport Cafe' }] }
+    ];
+
+    let currentItinFilter = 'all';
+    let activeDayNumber = null;
+
+    function getItineraryData() {
+      try {
+        const raw = localStorage.getItem('nz2027_day_details_v1');
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return DEFAULT_ITINERARY;
+    }
+
+    function saveItineraryData(list) {
+      localStorage.setItem('nz2027_day_details_v1', JSON.stringify(list));
+    }
+
+    function getDayNotes() {
+      try {
+        return JSON.parse(localStorage.getItem('nz2027_day_notes') || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function filterItinerary(region) {
+      currentItinFilter = region;
+      ['all', 'north', 'south'].forEach(key => {
+        const btn = document.getElementById(`itin-filter-${key}`);
+        if (!btn) return;
+        const active = key === region;
+        btn.className = active
+          ? 'itin-filter-btn px-3.5 py-1.5 rounded-full text-sm font-bold border-2 border-lake-500 bg-lake-500 text-white transition'
+          : 'itin-filter-btn px-3.5 py-1.5 rounded-full text-sm font-bold border-2 border-lake-300 bg-cream-50 text-lake-600 hover:bg-lake-100 transition';
+      });
+      renderItinerary();
+    }
+
+    function renderItinerary() {
+      const container = document.getElementById('itinerary-list');
+      if (!container) return;
+      const notes = getDayNotes();
+      const allDays = getItineraryData();
+      const filtered = allDays.filter(item => {
+        if (currentItinFilter === 'north') return item.island === '北島';
+        if (currentItinFilter === 'south') return item.island === '南島';
+        return true;
+      });
+
+      container.innerHTML = filtered.map(item => {
+        const isNorth = item.island === '北島';
+        const badgeStyle = isNorth
+          ? 'bg-sage-100 text-sage-600 border-sage-300'
+          : 'bg-lake-100 text-lake-600 border-lake-300';
+        const spotCount = (item.activities || []).length;
+        const restCount = (item.restaurants || []).length;
+        const savedNote = notes[item.day] || '';
+        return `
+          <article onclick="openDayDetail(${item.day})"
+                   class="sketch-card-soft group p-5 cursor-pointer hover:border-lake-500 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="font-enhand text-sm font-bold px-2.5 py-0.5 rounded-full bg-ink-900 text-cream-50">
+                    DAY ${String(item.day).padStart(2, '0')}
+                  </span>
+                  <span class="text-xs font-bold text-ink-700">${item.date}</span>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${badgeStyle}">
+                  ${isNorth ? '🌿' : '🏔️'} ${item.island}
+                </span>
+              </div>
+              <h3 class="text-lg font-bold text-ink-900 group-hover:text-lake-600 transition mb-1 flex items-center justify-between gap-2">
+                <span>${item.title}</span>
+                <span class="text-xs font-bold text-lake-500 shrink-0 group-hover:translate-x-0.5 transition">查看詳情 →</span>
+              </h3>
+              <p class="text-xs font-bold text-lake-600 mb-2">🗺️ ${item.route}</p>
+              <p class="text-sm text-ink-700 leading-relaxed mb-3">${item.highlight}</p>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between text-xs pt-2 border-t border-dashed border-lake-200">
+                <span class="text-ink-700">📸 ${spotCount} 個行程景點・🍽️ ${restCount} 間餐廳介紹</span>
+                <a href="#day-${item.day}"
+                   onclick="event.preventDefault(); event.stopPropagation(); openDayDetail(${item.day});"
+                   class="font-bold text-lake-600 underline decoration-wavy">
+                  進入當日介紹 ➔
+                </a>
+              </div>
+              <div onclick="event.stopPropagation()">
+                <textarea rows="1"
+                          placeholder="✏️ 快速備註（自動儲存）..."
+                          onchange="saveDayNote(${item.day}, this.value)"
+                          class="w-full px-3 py-1.5 rounded-xl border border-lake-200 bg-cream-50 text-xs text-ink-800 focus:outline-none focus:border-lake-400">${savedNote}</textarea>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function saveDayNote(day, value) {
+      const notes = getDayNotes();
+      notes[day] = value;
+      localStorage.setItem('nz2027_day_notes', JSON.stringify(notes));
+      pushCloudField('dayNotes', notes);
+      showToast(`已儲存 Day ${day} 筆記`);
+    }
+
+    // 點擊某一天，切換進入該天的詳細行程與餐廳介紹頁面
+    function openDayDetail(dayNum, updateHash = true) {
+      activeDayNumber = Number(dayNum);
+      const overviewEl = document.getElementById('itinerary-overview-view');
+      const detailEl = document.getElementById('itinerary-day-detail-view');
+      if (!overviewEl || !detailEl) return;
+
+      overviewEl.classList.add('hidden');
+      detailEl.classList.remove('hidden');
+
+      if (updateHash && window.location.hash !== `#day-${activeDayNumber}`) {
+        history.replaceState(null, '', `#day-${activeDayNumber}`);
+      }
+
+      renderDayDetailView(activeDayNumber);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 一鍵回到「總體行程」總覽列表
+    function backToItineraryOverview(updateHash = true) {
+      activeDayNumber = null;
+      const overviewEl = document.getElementById('itinerary-overview-view');
+      const detailEl = document.getElementById('itinerary-day-detail-view');
+      if (overviewEl) overviewEl.classList.remove('hidden');
+      if (detailEl) detailEl.classList.add('hidden');
+      if (updateHash && window.location.hash.startsWith('#day-')) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      renderItinerary();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 更換單日景點或餐廳照片
+    async function changeDayItemPhoto(event, dayNum, sectionType, itemId) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressImageFile(file, 850, 0.8);
+        const list = getItineraryData().map(d => {
+          if (d.day !== dayNum) return d;
+          const targetArr = sectionType === 'activity' ? (d.activities || []) : (d.restaurants || []);
+          const updatedArr = targetArr.map(it => it.id === itemId ? { ...it, photo: dataUrl } : it);
+          return sectionType === 'activity'
+            ? { ...d, activities: updatedArr }
+            : { ...d, restaurants: updatedArr };
+        });
+        saveItineraryData(list);
+        renderDayDetailView(dayNum);
+        showToast('已更新並儲存照片！');
+      } catch (e) {
+        showToast('照片更新失敗');
+      }
+    }
+
+    // 渲染單日深度詳情頁（含一鍵返回、前一天/後一天切換、當日景點照片+地圖、當日餐廳照片+地圖）
+    function renderDayDetailView(dayNum) {
+      const detailEl = document.getElementById('itinerary-day-detail-view');
+      const allDays = getItineraryData();
+      const dayObj = allDays.find(d => d.day === dayNum);
+      if (!dayObj || !detailEl) return;
+
+      const isNorth = dayObj.island === '北島';
+      const notes = getDayNotes();
+      const savedNote = notes[dayObj.day] || '';
+      const prevDay = dayNum > 1 ? dayNum - 1 : null;
+      const nextDay = dayNum < allDays.length ? dayNum + 1 : null;
+
+      const activitiesHtml = (dayObj.activities || []).map(act => {
+        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(act.mapQuery || act.name)}`;
+        const imgSrc = act.photo || FALLBACK_SCENIC_SVG;
+        return `
+          <article class="sketch-card-soft p-4 sm:p-5 flex flex-col justify-between">
+            <div>
+              <div class="polaroid-frame washi-tape mb-4 group">
+                <div class="relative w-full h-52 sm:h-56 rounded-lg overflow-hidden bg-lake-100">
+                  <img src="${imgSrc}"
+                       alt="${act.name}"
+                       onerror="this.onerror=null;this.src='${FALLBACK_SCENIC_SVG}';"
+                       class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <label title="更換此行程景點照片"
+                         class="absolute bottom-2 right-2 bg-cream-100/90 hover:bg-white text-ink-800 text-xs px-2.5 py-1 rounded-full border border-lake-300 shadow-sm cursor-pointer flex items-center gap-1 backdrop-blur-sm transition">
+                    <span>📷</span><span>更換照片</span>
+                    <input type="file" accept="image/*" class="hidden" onchange="changeDayItemPhoto(event, ${dayObj.day}, 'activity', '${act.id}')" />
+                  </label>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 mb-2">
+                <span class="font-enhand text-sm font-bold px-2.5 py-0.5 rounded-full bg-lake-100 text-lake-600 border border-lake-300">
+                  ⏰ ${act.time}
+                </span>
+                <span class="text-xs font-bold text-sage-600">🏔️ 行程景點</span>
+              </div>
+              <h4 class="text-lg font-bold text-ink-900 mb-2">${act.name}</h4>
+              <p class="text-sm text-ink-700 leading-relaxed mb-4">${act.desc}</p>
+            </div>
+            <div class="pt-3 border-t border-dashed border-lake-200 flex items-center justify-end">
+              <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-lake-400 hover:bg-lake-500 text-white text-xs sm:text-sm font-bold transition shadow-[2px_2px_0px_#356E94]">
+                <span>📍 Google 地圖導航</span>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const restaurantsHtml = (dayObj.restaurants || []).map(rest => {
+        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(rest.mapQuery || rest.name)}`;
+        const imgSrc = rest.photo || FALLBACK_FOOD_SVG;
+        return `
+          <article class="sketch-card-soft p-4 sm:p-5 flex flex-col justify-between">
+            <div>
+              <div class="polaroid-frame washi-tape-green mb-4 group">
+                <div class="relative w-full h-52 sm:h-56 rounded-lg overflow-hidden bg-sage-100">
+                  <img src="${imgSrc}"
+                       alt="${rest.name}"
+                       onerror="this.onerror=null;this.src='${FALLBACK_FOOD_SVG}';"
+                       class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <label title="更換此餐廳美食照片"
+                         class="absolute bottom-2 right-2 bg-cream-100/90 hover:bg-white text-ink-800 text-xs px-2.5 py-1 rounded-full border border-sage-300 shadow-sm cursor-pointer flex items-center gap-1 backdrop-blur-sm transition">
+                    <span>📷</span><span>更換照片</span>
+                    <input type="file" accept="image/*" class="hidden" onchange="changeDayItemPhoto(event, ${dayObj.day}, 'restaurant', '${rest.id}')" />
+                  </label>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sage-100 text-sage-600 border border-sage-300">
+                  🍽️ ${rest.meal}
+                </span>
+              </div>
+              <h4 class="text-lg font-bold text-ink-900 mb-2">${rest.name}</h4>
+              <div class="text-sm text-ink-800 mb-2">
+                <span class="font-bold text-lake-600">🍴 必點推薦：</span>${rest.mustOrder}
+              </div>
+              <p class="text-xs sm:text-sm text-ink-700 bg-cream-100 p-2.5 rounded-xl border border-cream-300 mb-4">
+                💡 ${rest.note}
+              </p>
+            </div>
+            <div class="pt-3 border-t border-dashed border-sage-200 flex items-center justify-end">
+              <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-sage-500 hover:bg-sage-600 text-white text-xs sm:text-sm font-bold transition shadow-[2px_2px_0px_#4E7D5A]">
+                <span>📍 Google 地圖導航</span>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      detailEl.innerHTML = `
+        <!-- 頂部：一鍵回到總體行程 ＋ 前後天快速切換 -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button type="button"
+                  onclick="backToItineraryOverview()"
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-lake-500 hover:bg-lake-600 text-white text-sm font-bold shadow-[2px_3px_0px_#356E94] transition active:translate-y-0.5">
+            <span>← 回到總體行程</span>
+          </button>
+
+          <div class="flex items-center gap-2">
+            ${prevDay ? `
+              <button type="button" onclick="openDayDetail(${prevDay})"
+                      class="px-3.5 py-1.5 rounded-full bg-cream-50 hover:bg-lake-100 text-lake-600 border-2 border-lake-300 text-xs sm:text-sm font-bold transition">
+                ‹ Day ${prevDay}
+              </button>` : ''}
+            ${nextDay ? `
+              <button type="button" onclick="openDayDetail(${nextDay})"
+                      class="px-3.5 py-1.5 rounded-full bg-cream-50 hover:bg-lake-100 text-lake-600 border-2 border-lake-300 text-xs sm:text-sm font-bold transition">
+                Day ${nextDay} ›
+              </button>` : ''}
+          </div>
+        </div>
+
+        <!-- 當日主題標頭卡 -->
+        <div class="sketch-box washi-tape p-5 sm:p-6 bg-gradient-to-br from-cream-50 via-lake-100/40 to-sage-100/40">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="font-enhand text-base font-bold px-3 py-0.5 rounded-full bg-ink-900 text-cream-50">
+              DAY ${String(dayObj.day).padStart(2, '0')}
+            </span>
+            <span class="text-sm font-bold text-ink-700">${dayObj.date}</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${isNorth ? 'bg-sage-100 text-sage-600 border-sage-300' : 'bg-lake-100 text-lake-600 border-lake-300'}">
+              ${isNorth ? '🌿' : '🏔️'} ${dayObj.island}
+            </span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ink-900">${dayObj.title}</h2>
+          <p class="text-sm font-bold text-lake-600 mt-1">🗺️ ${dayObj.route}</p>
+          <p class="text-sm sm:text-base text-ink-700 mt-2 leading-relaxed">${dayObj.highlight}</p>
+        </div>
+
+        <!-- 區塊一：當日行程與景點照片 -->
+        <div class="space-y-4">
+          <h3 class="text-xl font-bold text-ink-900 flex items-center gap-2">
+            <span>🏔️</span><span class="sketch-underline">當日行程與景點介紹</span>
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${activitiesHtml}
+          </div>
+        </div>
+
+        <!-- 區塊二：當日餐廳美食介紹 -->
+        <div class="space-y-4 pt-2">
+          <h3 class="text-xl font-bold text-ink-900 flex items-center gap-2">
+            <span>🍽️</span><span class="sketch-underline-green">當日推薦餐廳與美食</span>
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${restaurantsHtml}
+          </div>
+        </div>
+
+        <!-- 區塊三：當日隨手筆記 ＋ 底部再次提供一鍵回到總體行程 -->
+        <div class="sketch-card-soft p-5 space-y-4">
+          <div>
+            <label class="block text-sm font-bold text-ink-800 mb-1.5">✏️ Day ${dayObj.day} 專屬筆記 / 訂位代號 / 住宿地址</label>
+            <textarea rows="3"
+                      placeholder="記錄當日住宿名稱、訂位時間或注意事項（自動儲存）..."
+                      onchange="saveDayNote(${dayObj.day}, this.value)"
+                      class="w-full px-3.5 py-2.5 rounded-xl border-2 border-lake-200 bg-cream-50 text-sm text-ink-800 focus:outline-none focus:border-lake-400">${savedNote}</textarea>
+          </div>
+          <div class="pt-2 flex justify-center">
+            <button type="button"
+                    onclick="backToItineraryOverview()"
+                    class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-sage-500 hover:bg-sage-600 text-white text-sm sm:text-base font-bold shadow-[2px_3px_0px_#4E7D5A] transition active:translate-y-0.5">
+              <span>← 一鍵回到總體行程</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------------------------------------------------------
+       D. 分頁 2：行前準備與互動勾選清單 (localStorage)
+       --------------------------------------------------------- */
+    const CHECKLIST_GROUPS = [
+      {
+        title: '🪪 證件與財務準備',
+        accent: 'lake',
+        items: [
+          { id: 'doc_1', label: '護照正本（效期需超過 6 個月）' },
+          { id: 'doc_2', label: 'NZeTA 紐西蘭電子旅行授權與 IVL 觀光稅已核准' },
+          { id: 'doc_3', label: '台灣駕照正本＋國際駕照譯本（自駕必備）' },
+          { id: 'doc_4', label: '海外回饋信用卡 2 張＋少量紐幣現金 (NZD)' },
+          { id: 'doc_5', label: '海外旅遊不便險與醫療險保單副本' }
+        ]
+      },
+      {
+        title: '🧳 2月盛夏穿搭、防曬與電子用品',
+        accent: 'sage',
+        items: [
+          { id: 'gear_1', label: '高係數防曬乳、太陽眼鏡、遮陽帽（南半球紫外線強）' },
+          { id: 'gear_2', label: '防風外套 / 薄羽絨衣（早晚、湖畔與峽灣氣溫較涼）' },
+          { id: 'gear_3', label: '好走的健行鞋或運動鞋（鞋底務必清洗乾淨無泥土）' },
+          { id: 'gear_4', label: '紐西蘭八字型三孔轉接頭 (Type I)＋行動電源' },
+          { id: 'gear_5', label: '紐西蘭上網 eSIM / SIM 卡＋離線地圖下載' }
+        ]
+      }
+    ];
+
+    function getChecklistState() {
+      try {
+        return JSON.parse(localStorage.getItem('nz2027_checklist') || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function toggleChecklistItem(id) {
+      const state = getChecklistState();
+      state[id] = !state[id];
+      localStorage.setItem('nz2027_checklist', JSON.stringify(state));
+      pushCloudField('checklist', state);
+      renderChecklist();
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-container');
+      if (!container) return;
+      const state = getChecklistState();
+
+      let totalCount = 0;
+      let checkedCount = 0;
+
+      container.innerHTML = CHECKLIST_GROUPS.map(group => {
+        const borderClass = group.accent === 'sage' ? 'border-t-4 border-t-sage-500' : 'border-t-4 border-t-lake-500';
+        const rows = group.items.map(item => {
+          totalCount++;
+          const isChecked = Boolean(state[item.id]);
+          if (isChecked) checkedCount++;
+          return `
+            <label class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-cream-200/60 cursor-pointer transition">
+              <input type="checkbox"
+                     class="hand-checkbox mt-0.5"
+                     ${isChecked ? 'checked' : ''}
+                     onchange="toggleChecklistItem('${item.id}')" />
+              <span class="text-sm sm:text-base leading-snug ${isChecked ? 'line-through text-ink-700/60' : 'text-ink-800'}">
+                ${item.label}
+              </span>
+            </label>
+          `;
+        }).join('');
+
+        return `
+          <div class="sketch-card-soft p-5 ${borderClass}">
+            <h3 class="text-lg font-bold text-ink-900 mb-3">${group.title}</h3>
+            <div class="space-y-1">${rows}</div>
+          </div>
+        `;
+      }).join('');
+
+      const progressEl = document.getElementById('checklist-progress-text');
+      if (progressEl) {
+        progressEl.textContent = `${checkedCount} / ${totalCount}`;
+      }
+    }
+
+    /* ---------------------------------------------------------
+       G. 分頁 4：花費預算與互動記帳本 (localStorage)
+       --------------------------------------------------------- */
+    const DEFAULT_EXPENSES = [
+      { id: 1, category: '機票', title: '台北－奧克蘭來回機票（每人）', amount: 1850 },
+      { id: 2, category: '住宿', title: '南北島 13 晚飯店與湖景木屋均攤', amount: 1680 },
+      { id: 3, category: '交通油資', title: '南北島 SUV 租車＋全險＋油資預估', amount: 920 },
+      { id: 4, category: '交通油資', title: '庫克海峽渡輪船票 (Wellington-Picton)', amount: 85 },
+      { id: 5, category: '門票體驗', title: '哈比村導覽＋米爾福德峽灣遊船', amount: 245 },
+      { id: 6, category: '門票體驗', title: '蒂卡波約翰山觀星＋皇后鎮纜車', amount: 210 },
+      { id: 7, category: '餐飲美食', title: 'Kohan 日式鮭魚定食＆Fergburger 漢堡', amount: 95 }
+    ];
+
+    const CATEGORY_META = {
+      '機票': { icon: '✈️', color: 'bg-lake-500' },
+      '住宿': { icon: '🏡', color: 'bg-sage-500' },
+      '交通油資': { icon: '🚐', color: 'bg-lake-400' },
+      '門票體驗': { icon: '🎟️', color: 'bg-sage-400' },
+      '餐飲美食': { icon: '🍔', color: 'bg-lake-600' },
+      '伴手禮': { icon: '🛍️', color: 'bg-sage-600' }
+    };
+
+    function getExpenses() {
+      const raw = localStorage.getItem('nz2027_expenses');
+      if (!raw) {
+        localStorage.setItem('nz2027_expenses', JSON.stringify(DEFAULT_EXPENSES));
+        return [...DEFAULT_EXPENSES];
+      }
+      return JSON.parse(raw);
+    }
+
+    function saveExpenses(list) {
+      localStorage.setItem('nz2027_expenses', JSON.stringify(list));
+    }
+
+    function updateBudgetSettings() {
+      const rate = parseFloat(document.getElementById('exchange-rate-input').value) || 19.5;
+      const budget = parseFloat(document.getElementById('total-budget-input').value) || 6500;
+      const settings = { rate, budget };
+      localStorage.setItem('nz2027_budget_settings', JSON.stringify(settings));
+      pushCloudField('budgetSettings', settings);
+      renderExpenses();
+      showToast('已更新匯率與總預算！');
+    }
+
+    function loadBudgetSettings() {
+      const saved = JSON.parse(localStorage.getItem('nz2027_budget_settings') || '{"rate":19.5,"budget":6500}');
+      document.getElementById('exchange-rate-input').value = saved.rate;
+      document.getElementById('total-budget-input').value = saved.budget;
+      return saved;
+    }
+
+    function renderExpenses() {
+      const { rate, budget } = loadBudgetSettings();
+      const expenses = getExpenses();
+      const totalSpent = expenses.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+      const remain = budget - totalSpent;
+
+      // 更新頂部數據卡片
+      document.getElementById('stat-budget-nzd').textContent = `NZD $${budget.toLocaleString()}`;
+      document.getElementById('stat-budget-twd').textContent = `≈ NT$ ${Math.round(budget * rate).toLocaleString()}`;
+
+      document.getElementById('stat-spent-nzd').textContent = `NZD $${totalSpent.toLocaleString()}`;
+      document.getElementById('stat-spent-twd').textContent = `≈ NT$ ${Math.round(totalSpent * rate).toLocaleString()}`;
+
+      const remainEl = document.getElementById('stat-remain-nzd');
+      remainEl.textContent = `NZD $${remain.toLocaleString()}`;
+      remainEl.className = `font-enhand text-2xl sm:text-3xl font-bold mt-1 ${remain >= 0 ? 'text-lake-600' : 'text-rose-600'}`;
+      document.getElementById('stat-remain-twd').textContent = `≈ NT$ ${Math.round(remain * rate).toLocaleString()}`;
+
+      // 更新左側分類進度條
+      const breakdownEl = document.getElementById('category-breakdown');
+      breakdownEl.innerHTML = Object.keys(CATEGORY_META).map(cat => {
+        const catSum = expenses.filter(e => e.category === cat).reduce((s, e) => s + Number(e.amount), 0);
+        const pct = totalSpent > 0 ? Math.min(100, Math.round((catSum / totalSpent) * 100)) : 0;
+        const meta = CATEGORY_META[cat];
+        return `
+          <div>
+            <div class="flex items-center justify-between text-xs sm:text-sm mb-1">
+              <span class="font-bold text-ink-800">${meta.icon} ${cat}</span>
+              <span class="font-enhand font-bold text-ink-700">NZD $${catSum.toLocaleString()} (${pct}%)</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-cream-200 overflow-hidden border border-cream-300">
+              <div class="h-full ${meta.color} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 更新右側明細列表
+      const listEl = document.getElementById('expense-list');
+      if (expenses.length === 0) {
+        listEl.innerHTML = `<p class="text-sm text-ink-700 py-6 text-center">目前還沒有花費紀錄，快在上方新增吧！</p>`;
+        return;
+      }
+
+      listEl.innerHTML = expenses.map(item => {
+        const meta = CATEGORY_META[item.category] || { icon: '🧾' };
+        const twdVal = Math.round(item.amount * rate).toLocaleString();
+        return `
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs px-2 py-0.5 rounded-full bg-cream-200 text-ink-800 font-bold shrink-0">
+                  ${meta.icon} ${item.category}
+                </span>
+                ${item.payer ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-sage-100 text-sage-600 border border-sage-200 font-bold shrink-0">👤 ${item.payer}</span>` : ''}
+                <span class="text-sm font-bold text-ink-900 truncate">${item.title}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <div class="text-right">
+                <div class="font-enhand text-base font-bold text-lake-600">NZD $${Number(item.amount).toLocaleString()}</div>
+                <div class="text-[11px] text-ink-700">≈ NT$ ${twdVal}</div>
+              </div>
+              <button type="button" onclick="deleteExpenseItem(${item.id})" title="刪除此筆"
+                      class="w-7 h-7 rounded-full hover:bg-rose-100 text-ink-700 hover:text-rose-600 flex items-center justify-center transition">
+                ✕
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addExpenseItem(event) {
+      event.preventDefault();
+      const category = document.getElementById('exp-category').value;
+      const payerInput = document.getElementById('exp-payer');
+      const titleInput = document.getElementById('exp-title');
+      const amountInput = document.getElementById('exp-amount');
+      const payer = payerInput ? payerInput.value.trim() : '';
+      const title = titleInput.value.trim();
+      const amount = parseFloat(amountInput.value);
+
+      if (!title || isNaN(amount) || amount <= 0) return;
+
+      const expenses = getExpenses();
+      expenses.unshift({
+        id: Date.now(),
+        category,
+        payer,
+        title,
+        amount
+      });
+      saveExpenses(expenses);
+      pushCloudField('expenses', expenses);
+      titleInput.value = '';
+      amountInput.value = '';
+      renderExpenses();
+      showToast(`已新增「${title}」`);
+    }
+
+    function deleteExpenseItem(id) {
+      const expenses = getExpenses().filter(e => e.id !== id);
+      saveExpenses(expenses);
+      pushCloudField('expenses', expenses);
+      renderExpenses();
+      showToast('已刪除該筆花費');
+    }
+
+    function resetExpensesToSample() {
+      localStorage.setItem('nz2027_expenses', JSON.stringify(DEFAULT_EXPENSES));
+      pushCloudField('expenses', DEFAULT_EXPENSES);
+      renderExpenses();
+      showToast('已恢復預設預算範例');
+    }
+
+    /* ---------------------------------------------------------
+       I. 小群組即時雲端同步 (Firebase Firestore + 離線快取)
+       --------------------------------------------------------- */
+    const DEFAULT_CLOUD_ROOM = 'NZ2027_Kiwi';
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAxsrRhKjDU5_zA9iAE1-5KoFiQnOy138Y",
+      authDomain: "nz-b880d.firebaseapp.com",
+      projectId: "nz-b880d",
+      storageBucket: "nz-b880d.firebasestorage.app",
+      messagingSenderId: "656317248998",
+      appId: "1:656317248998:web:3d4ad2cea0b6b886bad227",
+      measurementId: "G-J4EQV0K2YF"
+    };
+
+    let cloudDb = null;
+    let cloudDocRef = null;
+    let cloudUnsubscribe = null;
+    let cloudSyncEnabled = false;
+    let cloudFirebaseApi = null;
+
+    function openCloudSyncModal() {
+      const savedRoom = localStorage.getItem('nz2027_cloud_room') || DEFAULT_CLOUD_ROOM;
+      const savedCfg = localStorage.getItem('nz2027_cloud_config') || JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
+      document.getElementById('cloud-room-code').value = savedRoom;
+      document.getElementById('cloud-firebase-config').value = savedCfg;
+      document.getElementById('cloud-sync-modal').classList.remove('hidden');
+    }
+
+    function closeCloudSyncModal() {
+      document.getElementById('cloud-sync-modal').classList.add('hidden');
+    }
+
+    function setCloudStatusUI(state, text) {
+      const dot = document.getElementById('cloud-status-dot');
+      const label = document.getElementById('cloud-status-text');
+      const modalStatus = document.getElementById('cloud-modal-status');
+      if (!dot || !label) return;
+      dot.className = 'w-2.5 h-2.5 rounded-full ' + (
+        state === 'online' ? 'bg-sage-500 animate-pulse' :
+        state === 'connecting' ? 'bg-amber-400' : 'bg-slate-300'
+      );
+      label.textContent = state === 'online' ? '同步中' : '雲端同步';
+      if (modalStatus) modalStatus.textContent = `目前狀態：${text}`;
+    }
+
+    async function initCloudSync(roomCode, configObj) {
+      if (!roomCode || !configObj || !configObj.projectId) return;
+      try {
+        setCloudStatusUI('connecting', '連線至雲端中…');
+        if (!cloudFirebaseApi) {
+          const [appMod, authMod, fsMod] = await Promise.all([
+            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
+            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
+            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')
+          ]);
+          cloudFirebaseApi = { appMod, authMod, fsMod };
+        }
+        const { appMod, authMod, fsMod } = cloudFirebaseApi;
+        const app = appMod.getApps().length ? appMod.getApps()[0] : appMod.initializeApp(configObj);
+        const auth = authMod.getAuth(app);
+        if (!auth.currentUser) {
+          await authMod.signInAnonymously(auth);
+        }
+        cloudDb = fsMod.getFirestore(app);
+        try {
+          await fsMod.enableIndexedDbPersistence(cloudDb);
+        } catch (err) {
+          // 多分頁開啟時可能無法重複啟用離線快取，忽略即可
+        }
+        const safeRoom = roomCode.trim().replace(/[^a-zA-Z0-9_-]/g, '_');
+        cloudDocRef = fsMod.doc(cloudDb, 'nz2027_trips', safeRoom);
+
+        if (cloudUnsubscribe) cloudUnsubscribe();
+        cloudUnsubscribe = fsMod.onSnapshot(cloudDocRef, (snap) => {
+          cloudSyncEnabled = true;
+          setCloudStatusUI('online', `已連線群組「${roomCode}」（即時同步＋離線快取中）`);
+          if (!snap.exists()) return;
+          const data = snap.data();
+          if (Array.isArray(data.expenses)) {
+            localStorage.setItem('nz2027_expenses', JSON.stringify(data.expenses));
+            renderExpenses();
+          }
+          if (data.budgetSettings) {
+            localStorage.setItem('nz2027_budget_settings', JSON.stringify(data.budgetSettings));
+            renderExpenses();
+          }
+          if (data.dayNotes) {
+            localStorage.setItem('nz2027_day_notes', JSON.stringify(data.dayNotes));
+            renderItinerary();
+          }
+          if (data.checklist) {
+            localStorage.setItem('nz2027_checklist', JSON.stringify(data.checklist));
+            renderChecklist();
+          }
+        }, () => {
+          setCloudStatusUI('offline', '暫時離線（將於恢復網路後自動同步）');
+        });
+      } catch (e) {
+        cloudSyncEnabled = false;
+        setCloudStatusUI('offline', '連線失敗，請檢查 Firebase 設定碼或 Firestore 權限');
+        showToast('雲端連線失敗，請確認設定碼');
+      }
+    }
+
+    async function pushCloudField(field, value) {
+      if (!cloudSyncEnabled || !cloudDocRef || !cloudFirebaseApi) return;
+      try {
+        await cloudFirebaseApi.fsMod.setDoc(cloudDocRef, { [field]: value, updatedAt: Date.now() }, { merge: true });
+      } catch (e) {
+        // 離線時 Firestore SDK 會自動排隊，恢復網路後補傳
+      }
+    }
+
+    async function saveAndConnectCloudSync() {
+      const roomCode = document.getElementById('cloud-room-code').value.trim();
+      const rawCfg = document.getElementById('cloud-firebase-config').value.trim();
+      if (!roomCode) {
+        showToast('請輸入群組暗號');
+        return;
+      }
+      try {
+        const parsedCfg = JSON.parse(rawCfg);
+        localStorage.setItem('nz2027_cloud_room', roomCode);
+        localStorage.setItem('nz2027_cloud_config', rawCfg);
+        await initCloudSync(roomCode, parsedCfg);
+        showToast('已啟用小群組雲端同步！');
+        closeCloudSyncModal();
+      } catch (e) {
+        showToast('Firebase 設定碼不是有效的 JSON 格式');
+      }
+    }
+
+    function disconnectCloudSync() {
+      if (cloudUnsubscribe) cloudUnsubscribe();
+      cloudSyncEnabled = false;
+      cloudDb = null;
+      cloudDocRef = null;
+      localStorage.removeItem('nz2027_cloud_room');
+      localStorage.removeItem('nz2027_cloud_config');
+      setCloudStatusUI('offline', '本機單機模式（已中斷雲端）');
+      showToast('已切換回本機模式');
+    }
+
+    /* ---------------------------------------------------------
+       H. 提示訊息與初始化
+       --------------------------------------------------------- */
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-message');
+      text.textContent = msg;
+      box.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('translate-y-20', 'opacity-0');
+      }, 2200);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // 若為匯出後的獨立 HTML，先將內嵌資料快照還原至 localStorage
+      if (window.__NZ2027_SNAPSHOT__) {
+        const s = window.__NZ2027_SNAPSHOT__;
+        if (s.cover && !localStorage.getItem('nz2027_custom_cover')) localStorage.setItem('nz2027_custom_cover', s.cover);
+        if (s.dayNotes && !localStorage.getItem('nz2027_day_notes')) localStorage.setItem('nz2027_day_notes', s.dayNotes);
+        if (s.checklist && !localStorage.getItem('nz2027_checklist')) localStorage.setItem('nz2027_checklist', s.checklist);
+        if (s.dayDetails && !localStorage.getItem('nz2027_day_details_v1')) localStorage.setItem('nz2027_day_details_v1', s.dayDetails);
+        if (s.expenses && !localStorage.getItem('nz2027_expenses')) localStorage.setItem('nz2027_expenses', s.expenses);
+        if (s.budgetSettings && !localStorage.getItem('nz2027_budget_settings')) localStorage.setItem('nz2027_budget_settings', s.budgetSettings);
+      }
+
+      restoreSavedCover();
+      switchTab('itinerary');
+      renderItinerary();
+      renderChecklist();
+      renderExpenses();
+
+      // 若之前未設定過雲端同步，自動套用內建 Firebase 設定並連線
+      const savedRoom = localStorage.getItem('nz2027_cloud_room') || DEFAULT_CLOUD_ROOM;
+      const savedCfg = localStorage.getItem('nz2027_cloud_config') || JSON.stringify(DEFAULT_FIREBASE_CONFIG);
+      if (savedRoom && savedCfg) {
+        try {
+          initCloudSync(savedRoom, JSON.parse(savedCfg));
+        } catch (e) {}
+      }
+
+      // 若網址帶有 #day-X 連結，自動開啟手冊並跳轉至該天詳情頁
+      const hashMatch = window.location.hash.match(/^#day-(\d+)$/);
+      if (hashMatch) {
+        openHandbook();
+        openDayDetail(Number(hashMatch[1]), false);
+      }
+    });
+  </script>
+</body>
+</html>
